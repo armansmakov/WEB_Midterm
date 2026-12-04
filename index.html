@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Туры по Алматы — AlmatyTours</title>
+  <meta name="description" content="Туры по Алматы: Медео, Шымбулак, Чарынский каньон, Большое Алматинское озеро.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/index.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html">Almaty<span>Tours</span></a>
+      <button type="button" class="theme-toggle" aria-label="Переключить тему">🌙</button>
+      <button type="button" class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="tours.html">Туры</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="how.html">Как мы работаем</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Секция 1: Hero (2 колонки: текст + панель; фон — img/hero.jpg) -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1>Откройте Алматы по-настоящему</h1>
+          <p class="lead">Горы, озёра и каньоны рядом с городом. Небольшие группы, местные гиды и маршруты на любой вкус.</p>
+          <a class="btn" href="tours.html">Подобрать тур</a>
+        </div>
+        <aside class="hero__panel" aria-label="Ближайшие выезды">
+          <h2>Ближайшие выезды</h2>
+          <p class="countdown__label">До субботнего выезда на Медео:</p>
+          <div class="countdown">
+            <div><span id="days">0</span>дней</div>
+            <div><span id="hours">0</span>часов</div>
+            <div><span id="minutes">0</span>минут</div>
+            <div><span id="seconds">0</span>секунд</div>
+          </div>
+          <ul class="departures">
+            <li><span class="departures__date">сб</span><span>Медео — Шымбулак</span></li>
+            <li><span class="departures__date">вс</span><span>Большое Алматинское озеро</span></li>
+            <li><span class="departures__date">ср, сб</span><span>Чарынский каньон</span></li>
+            <li><span class="departures__date">1, 15</span><span>Кольсай и Каинды</span></li>
+          </ul>
+          <a href="tours.html#prices">Все даты и цены</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Секция 2: Популярные направления (сетка карточек 3 → 2 → 1) -->
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Популярные направления</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="ph">
+              <img src="img/medeo.jpg" alt="Каток Медео среди зелёных гор над Алматы">
+              <span class="tag">≈1 700 м</span>
+            </div>
+            <div class="card__body">
+              <h3>Медео и Шымбулак</h3>
+              <p>Высокогорный каток и канатная дорога с видом на город.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="ph">
+              <img src="img/bao.jpg" alt="Бирюзовое Большое Алматинское озеро среди заснеженных гор">
+              <span class="tag">≈2 500 м</span>
+            </div>
+            <div class="card__body">
+              <h3>Большое Алматинское озеро</h3>
+              <p>Бирюзовая вода среди гор, около 2500 м над уровнем моря.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="ph">
+              <img src="img/charyn.jpg" alt="Красные скалы и дорога в Чарынском каньоне">
+              <span class="tag">≈200 км от города</span>
+            </div>
+            <div class="card__body">
+              <h3>Чарынский каньон</h3>
+              <p>Долина замков и красные скалы, однодневная поездка.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="ph">
+              <img src="img/kolsai.jpg" alt="Озеро Каинды с торчащими из воды стволами деревьев">
+              <span class="tag">≈300 км от города</span>
+            </div>
+            <div class="card__body">
+              <h3>Озёра Кольсай и Каинды</h3>
+              <p>Поездка с ночёвкой к «жемчужинам Тянь-Шаня».</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="ph">
+              <img src="img/city.jpg" alt="Центр Алматы на фоне заснеженных гор">
+              <span class="tag">≈800 м</span>
+            </div>
+            <div class="card__body">
+              <h3>Обзорная по городу</h3>
+              <p>Кок-Тобе, Зелёный базар, Парк 28 гвардейцев-панфиловцев.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="ph">
+              <img src="img/tamgaly.jpg" alt="Полосатые красные горы Актау на закате">
+              <span class="tag">≈170 км от города</span>
+            </div>
+            <div class="card__body">
+              <h3>Тамгалы-Тас и Иссык</h3>
+              <p>Петроглифы и сакский курган: история Великой степи.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h2>AlmatyTours</h2>
+          <p>Авторские туры по Алматы и окрестностям: горы, озёра, каньоны и город.</p>
+        </div>
+        <div class="footer__col">
+          <h2>Страницы</h2>
+          <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="tours.html">Туры</a></li>
+              <li><a href="about.html">О нас</a></li>
+              <li><a href="how.html">Как мы работаем</a></li>
+              <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h2>Контакты</h2>
+          <address>
+            <p>г. Алматы, пр. Достык, 100<br>
+            <a href="tel:+77270000000">+7 (727) 000-00-00</a><br>
+            <a href="mailto:info@almatytours.kz">info@almatytours.kz</a></p>
+          </address>
+        </div>
+        <div class="footer__col">
+          <h2>Мы в соцсетях</h2>
+          <ul>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://t.me" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p><small>&copy; 2026 AlmatyTours. Все права защищены.</small></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

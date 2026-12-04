@@ -1,0 +1,1237 @@
+/* AlmatyTours — общий стиль (чистый CSS, mobile-first)
+   Брейкпоинты: мобильный < 768px, планшет 768–1023px, десктоп ≥ 1024px */
+
+/* ==========================================================
+   ПЕРЕМЕННЫЕ
+   ========================================================== */
+:root {
+  /* цвета */
+  --c-ink: #0b2230;          /* тёмно-синий: шапка, подвал, тёмные блоки */
+  --c-ink-2: #12384a;
+  --c-lake: #2f7d95;
+  --c-lake-dark: #1f6178;
+  --c-snow: #eef3f6;         /* фон страницы */
+  --c-text: #14232c;
+  --c-muted: #51636d;
+  --c-border: #d3dee4;
+  --c-apple: #c8372d;        /* кнопки и акценты */
+  --c-apple-dark: #a62a21;
+  --c-apple-soft: #f4a6a0;   /* акцент на тёмном фоне */
+
+  /* шрифты */
+  --font-heading: "Unbounded", "Arial Black", Arial, sans-serif;
+  --font-body: "Onest", Arial, sans-serif;
+
+  /* отступы */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+
+  --radius: 8px;
+  --contours: repeating-radial-gradient(
+    circle at 85% 15%,
+    transparent 0 16px,
+    rgba(255, 255, 255, 0.07) 16px 17px
+  );
+}
+
+/* ==========================================================
+   БАЗА
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--c-text);
+  background: var(--c-snow);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--c-lake-dark);
+}
+
+p {
+  margin: 0 0 var(--space-2);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus, var(--c-lake));
+  outline-offset: 2px;
+}
+
+/* на тёмном фоне рамка фокуса белая */
+.site-header,
+.site-footer,
+.hero,
+.section--dark,
+.contact-info {
+  --focus: #fff;
+}
+
+/* ---------- Заголовки ---------- */
+h1,
+h2 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+
+h3 {
+  margin: 0 0 var(--space-1);
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+/* ---------- Общие блоки ---------- */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--space-2);
+}
+
+.section {
+  padding: 40px 0;
+}
+
+.section--alt {
+  background: #fff;
+}
+
+.section__title {
+  margin-bottom: var(--space-3);
+}
+
+.section__title--center {
+  text-align: center;
+}
+
+.lead {
+  max-width: 52ch;
+  font-size: 1.15rem;
+  color: var(--c-muted);
+}
+
+/* Списки без маркеров */
+.main-nav ul,
+.footer__col ul,
+.departures,
+.steps,
+.sidebar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Одинаковое скругление у всех блоков */
+.card,
+.sidebar,
+.tour-item,
+.table-wrap,
+.contact-form,
+.contact-info,
+.review,
+.faq__item,
+.hero__panel,
+.ph {
+  border-radius: var(--radius);
+}
+
+/* Одинаковые внутренние отступы */
+.sidebar,
+.contact-form,
+.contact-info,
+.review,
+.hero__panel {
+  padding: var(--space-3);
+}
+
+/* Тёмные блоки с контурным узором */
+.section--dark,
+.contact-info {
+  background-color: var(--c-ink);
+  background-image: var(--contours);
+  color: #fff;
+}
+
+/* Блоки, которые на мобильном идут в колонку, а на планшете — в ряд */
+.hero__inner,
+.footer__cols,
+.tours-layout,
+.tour-list,
+.tour-group,
+.contact-layout,
+.story,
+.story__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.hero__inner > *,
+.story__row > * {
+  flex: 1;
+}
+
+/* ==========================================================
+   БЛОК С ФОТО (.ph): фото на всю площадь + метка поверх
+   ========================================================== */
+.ph {
+  position: relative;
+  display: flex;
+  min-height: 200px;
+  overflow: hidden;
+  background: var(--c-border); /* виден, пока фото не загрузилось */
+}
+
+.ph img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ph .tag {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  margin: 12px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--c-ink);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ==========================================================
+   КНОПКА
+   ========================================================== */
+.btn {
+  display: inline-block;
+  padding: 13px 26px;
+  border: 2px solid var(--c-apple);
+  border-radius: var(--radius);
+  background: var(--c-apple);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  border-color: var(--c-apple-dark);
+  background: var(--c-apple-dark);
+}
+
+/* ==========================================================
+   HEADER (одинаковый на всех страницах)
+   ========================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--c-ink);
+  color: #fff;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--c-apple-soft);
+}
+
+/* Бургер и кнопка темы (открытие меню — js/common.js) */
+.theme-toggle {
+  margin-left: auto;
+  margin-right: var(--space-1);
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  background: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.main-nav.open {
+  display: block;
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid #fff;
+  border-radius: 6px;
+}
+
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.main-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--c-ink);
+}
+
+.main-nav ul {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-nav a {
+  display: block;
+  padding: 12px 8px;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.main-nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* текущая страница */
+.main-nav a[aria-current="page"] {
+  background: var(--c-apple);
+}
+
+/* ==========================================================
+   FOOTER (одинаковый на всех страницах)
+   ========================================================== */
+.site-footer {
+  padding-top: var(--space-4);
+  background: #07161f;
+  color: #c5d4db;
+}
+
+.footer__cols {
+  flex-wrap: wrap;
+}
+
+.footer__col h2 {
+  margin-bottom: var(--space-1);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.footer__col li {
+  margin-bottom: 6px;
+}
+
+.footer__col address {
+  font-style: normal;
+}
+
+.site-footer a {
+  color: #c5d4db;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.footer__bottom {
+  margin-top: var(--space-4);
+  padding: var(--space-2) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.footer__bottom p {
+  margin: 0;
+}
+
+/* ==========================================================
+   СЕКЦИИ
+   ========================================================== */
+
+/* ---------- 1. Hero (только на главной): 2 колонки — текст + панель ----------
+   Фон: фото img/hero.jpg */
+.hero {
+  --shade: linear-gradient(rgba(11, 34, 48, 0.72), rgba(11, 34, 48, 0.72));
+  padding: 72px 0;
+  background-color: var(--c-ink-2);
+  background-image: var(--shade), url("../img/hero.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.hero h1 {
+  max-width: 14ch;
+  font-size: 2rem;
+}
+
+.hero .lead {
+  margin-bottom: var(--space-3);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero__panel {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(11, 34, 48, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+.hero__panel h2 {
+  font-size: 1.1rem;
+}
+
+.hero__panel a {
+  color: #fff;
+  font-weight: 600;
+}
+
+.departures {
+  margin-bottom: var(--space-2);
+}
+
+.departures li {
+  display: flex;
+  gap: var(--space-2);
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.departures__date {
+  flex: 0 0 64px;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--c-apple-soft);
+}
+
+/* ---------- 2. Популярные направления: сетка карточек 3 → 2 → 1 ---------- */
+.cards,
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.card {
+  overflow: hidden;
+  background: var(--c-snow);
+}
+
+.card .ph {
+  min-height: 170px;
+  border-radius: 0;
+}
+
+.card__body {
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+.card__body p {
+  margin: 0;
+  color: var(--c-muted);
+}
+
+/* ---------- 3. Подбор тура: узкий сайдбар со ссылками + широкий список ---------- */
+.sidebar {
+  border: 1px solid var(--c-border);
+  background: #fff;
+}
+
+.sidebar h2 {
+  font-size: 1.1rem;
+}
+
+.sidebar ul {
+  margin-bottom: var(--space-3);
+}
+
+.sidebar li a {
+  display: block;
+  margin: 0 -12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sidebar li a:hover {
+  background: var(--c-snow);
+}
+
+.sidebar .btn {
+  width: 100%;
+  text-align: center;
+}
+
+.tour-list {
+  flex: 1;
+  gap: var(--space-4);
+}
+
+.tour-group {
+  gap: var(--space-2);
+}
+
+.tour-group h2 {
+  margin: 0;
+}
+
+.tour-item {
+  padding: var(--space-2) var(--space-3);
+  border-left: 5px solid var(--c-lake);
+  background: #fff;
+}
+
+.tour-item p {
+  margin-bottom: var(--space-1);
+  color: var(--c-muted);
+}
+
+.tour-item__meta {
+  font-weight: 600;
+  color: var(--c-lake-dark);
+}
+
+/* ---------- 4. Даты и цены: таблица с прокруткой внутри обёртки ---------- */
+#prices,
+.tour-group {
+  scroll-margin-top: 80px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--c-border);
+  background: #fff;
+}
+
+.price-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+}
+
+.price-table th,
+.price-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--c-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.price-table thead th {
+  background: var(--c-ink);
+  color: #fff;
+}
+
+.price-table tbody tr:nth-child(even) {
+  background: var(--c-snow);
+}
+
+.price-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.price-table td:last-child {
+  font-weight: 600;
+}
+
+/* ---------- 5. Наша история: зигзаг ----------
+   На мобильном фото сверху, ряды чередуются с 768px */
+.story {
+  gap: var(--space-4);
+}
+
+.story__row {
+  align-items: center;
+}
+
+.story__row > * {
+  width: 100%;
+}
+
+.story .ph {
+  min-height: 260px;
+}
+
+/* ---------- 6. Команда AlmatyTours ---------- */
+
+.team__intro {
+  max-width: 650px;
+  margin: -8px 0 30px;
+  color: var(--c-muted);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.team-member {
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  background: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.team-member:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(11, 34, 48, 0.1);
+}
+
+.team-member > img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  background: var(--c-snow);
+}
+
+.team-member__info {
+  padding: 20px;
+}
+
+.team-member__info h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+}
+
+.team-member__info p {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.team-member__info p:last-child {
+  margin-bottom: 0;
+  color: var(--c-muted);
+}
+
+.team-member__role {
+  color: var(--c-apple-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-member > img {
+    height: 260px;
+  }
+}
+
+/* ---------- 7. Этапы: 4 пронумерованных шага в ряд (4 → 2 → 1) ---------- */
+.steps {
+  counter-reset: step;
+}
+
+.steps li {
+  padding-top: var(--space-2);
+  border-top: 2px solid rgba(255, 255, 255, 0.3);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--c-apple-soft);
+}
+
+.steps p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.step__title {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.section--dark .section__title {
+  color: #fff;
+}
+
+/* ---------- 8. FAQ: узкая центрированная колонка с <details> ---------- */
+.faq {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.faq__item {
+  margin-bottom: var(--space-1);
+  padding: 0 var(--space-3);
+  background: var(--c-snow);
+}
+
+.faq__item.open {
+  border-left: 5px solid var(--c-apple);
+}
+
+.faq h3 {
+  margin: 0;
+}
+
+.faq__question {
+  width: 100%;
+  padding: 16px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq__question::after {
+  content: "+";
+  float: right;
+}
+
+.faq__item.open .faq__question::after {
+  content: "−";
+}
+
+.faq__answer {
+  display: none;
+  color: var(--c-muted);
+}
+
+.faq__item.open .faq__answer {
+  display: block;
+}
+
+/* ---------- 9. Написать нам: форма (flex: 2) + блок с адресом (flex: 1) ---------- */
+.contact-form {
+  flex: 2;
+  border: 1px solid var(--c-border);
+  background: #fff;
+}
+
+/* на мобильном адрес идёт сверху */
+.contact-info {
+  flex: 1;
+  order: -1;
+}
+
+.contact-info a {
+  color: #fff;
+}
+
+.contact-info address {
+  font-style: normal;
+}
+
+.form-field {
+  margin-bottom: var(--space-2);
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+  font: inherit;
+  background: var(--c-snow);
+}
+
+/* ---------- 10. Отзывы: горизонтальная лента карточек ---------- */
+.reviews {
+  display: flex;
+  gap: var(--space-2);
+  padding-bottom: var(--space-1);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.review {
+  flex: 0 0 290px;
+  scroll-snap-align: start;
+  border-top: 4px solid var(--c-apple);
+  background: var(--c-snow);
+}
+
+.review__text::before {
+  content: "«";
+}
+
+.review__text::after {
+  content: "»";
+}
+
+.review__author {
+  margin: 0;
+  font-weight: 600;
+  color: var(--c-lake-dark);
+}
+
+/* ==========================================================
+   ПЛАНШЕТ: от 768px
+   ========================================================== */
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--space-3);
+  }
+
+  /* Размеры: заголовки и отступы секций крупнее */
+  h1 {
+    font-size: 2.4rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .hero {
+    padding: 80px 0;
+  }
+
+  .hero h1 {
+    font-size: 2.6rem;
+  }
+
+  /* Header: бургер скрывается, меню в строку */
+  .nav-toggle {
+    display: none;
+  }
+
+  .main-nav {
+    display: block;
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .main-nav ul {
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .main-nav a {
+    padding: 8px 12px;
+  }
+
+  /* Колонки превращаются в ряды */
+  .hero__inner,
+  .footer__cols,
+  .tours-layout,
+  .contact-layout,
+  .story__row {
+    flex-direction: row;
+  }
+
+  .footer__col {
+    flex: 1 1 calc(50% - var(--space-3));
+  }
+
+  .hero__inner {
+    align-items: center;
+    gap: 72px;
+  }
+
+  .tours-layout,
+  .contact-layout {
+    align-items: flex-start;
+  }
+
+  .sidebar {
+    flex: 0 0 240px;
+    position: sticky;
+    top: 80px;
+  }
+
+  .story__row {
+    gap: var(--space-4);
+  }
+
+  .story__row:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+
+  .contact-info {
+    order: 0;
+  }
+
+  /* Карточки и шаги: 2 в ряд */
+  .cards,
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================================
+   ДЕСКТОП: от 1024px
+   ========================================================== */
+@media (min-width: 1024px) {
+  /* Размеры: ещё крупнее */
+  h1 {
+    font-size: 2.6rem;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .hero {
+    padding: 110px 0;
+  }
+
+  .hero h1 {
+    font-size: 3.1rem;
+  }
+
+  /* Footer: 4 колонки */
+  .footer__col {
+    flex: 1 1 0;
+  }
+
+  /* Карточки: 3 в ряд, шаги: 4 в ряд */
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero {
+    --shade: linear-gradient(
+      90deg,
+      rgba(11, 34, 48, 0.85),
+      rgba(11, 34, 48, 0.55) 55%,
+      rgba(11, 34, 48, 0.25)
+    );
+  }
+}
+
+/* ==========================================================
+   MIDTERM 2: стили для JavaScript-функций
+   ========================================================== */
+.hidden {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  .theme-toggle {
+    order: 1;
+    margin: 0;
+  }
+}
+
+/* ---------- Таймер ---------- */
+.countdown__label {
+  margin-bottom: var(--space-1);
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.countdown span {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: var(--c-apple-soft);
+}
+
+/* ---------- Фильтр, поиск, сортировка ---------- */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.filter-btn,
+.team-member__more {
+  padding: 8px 12px;
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+  background: var(--c-snow);
+  color: var(--c-text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  border-color: var(--c-apple);
+  background: var(--c-apple);
+  color: #fff;
+}
+
+.tour-list {
+  min-width: 0;
+  width: 100%;
+  gap: var(--space-2);
+}
+
+.tour-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tour-controls .form-field {
+  flex: 1 1 220px;
+  margin: 0;
+}
+
+.tour-controls input,
+.tour-controls select {
+  background: #fff;
+}
+
+.tour-empty {
+  font-weight: 600;
+}
+
+/* ---------- Модальное окно ---------- */
+.team-member__more {
+  margin-top: var(--space-2);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.modal__window {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.modal__window h2 {
+  font-size: 1.4rem;
+}
+
+.modal__photo {
+  width: 100%;
+  height: 240px;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.modal__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--c-apple);
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ---------- Калькулятор ---------- */
+.calc {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.calc__option {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.calc__total {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--c-lake-dark);
+}
+
+/* ---------- Форма: ошибки и счётчик ---------- */
+.contact-form {
+  width: 100%;
+}
+
+.form-field input.invalid {
+  border-color: var(--c-apple);
+}
+
+.error {
+  display: block;
+  color: var(--c-apple-dark);
+  font-size: 0.9rem;
+}
+
+.char-counter {
+  display: block;
+  color: var(--c-muted);
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.char-counter.warning {
+  color: var(--c-apple-dark);
+  font-weight: 600;
+}
+
+.form-success {
+  margin: var(--space-2) 0 0;
+  font-weight: 600;
+  color: var(--c-lake-dark);
+}
+
+/* ---------- Тёмная тема: класс dark на body ---------- */
+body.dark {
+  --c-snow: #0f1c24;
+  --c-text: #e6eef2;
+  --c-muted: #a9bcc6;
+  --c-border: #2c4553;
+  --c-lake-dark: #7cc3da;
+  color-scheme: dark;
+}
+
+body.dark .section--alt,
+body.dark .sidebar,
+body.dark .tour-item,
+body.dark .table-wrap,
+body.dark .team-member,
+body.dark .contact-form,
+body.dark .calc,
+body.dark .modal__window,
+body.dark .tour-controls input,
+body.dark .tour-controls select {
+  background-color: #172a35;
+}
+
+body.dark .form-field input,
+body.dark .form-field select,
+body.dark .form-field textarea {
+  color: var(--c-text);
+}
+
+body.dark .team-member__role,
+body.dark .error,
+body.dark .char-counter.warning {
+  color: var(--c-apple-soft);
+}
+
+.team-member__info .team-member__text {
+  color: var(--c-muted);
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О нас — AlmatyTours</title>
+  <meta name="description" content="История и команда AlmatyTours.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/about.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html">Almaty<span>Tours</span></a>
+      <button type="button" class="theme-toggle" aria-label="Переключить тему">🌙</button>
+      <button type="button" class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="tours.html">Туры</a></li>
+          <li><a href="about.html" aria-current="page">О нас</a></li>
+          <li><a href="how.html">Как мы работаем</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Секция 5: Наша история (зигзаг) -->
+    <section class="section">
+      <div class="container">
+        <h1 class="section__title">О нас</h1>
+        <div class="story">
+          <article class="story__row">
+            <div class="story__media">
+              <div class="ph">
+                <img src="img/story-start.jpg" alt="Туристы с рюкзаками идут по тропе в горах">
+              </div>
+            </div>
+            <div class="story__text">
+              <h2>Как всё началось</h2>
+              <p>AlmatyTours появилась как проект друзей, которые выросли в предгорьях Заилийского Алатау и хотели показывать любимые места гостям города.</p>
+            </div>
+          </article>
+          <article class="story__row">
+            <div class="story__media">
+              <div class="ph">
+                <img src="img/story-groups.jpg" alt="Группа туристов на берегу бирюзового озера Каинды">
+              </div>
+            </div>
+            <div class="story__text">
+              <h2>Что мы делаем сегодня</h2>
+              <p>Мы водим небольшие группы до 12 человек, работаем с проверенными водителями и лицензированными гидами и следим за безопасностью на каждом маршруте.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 6: Команда AlmatyTours -->
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title">Наша команда</h2>
+    <p class="team__intro">
+      Мы помогаем открывать красоту Алматы и превращаем каждую поездку
+      в незабываемое путешествие.
+    </p>
+
+    <div class="team-grid">
+
+      <article class="team-member">
+        <img src="img/korkem.jpg" alt="Коркем">
+        <div class="team-member__info">
+          <h3>Коркем</h3>
+          <p class="team-member__role">Менеджер по туризму</p>
+          <p class="team-member__text">Помогает выбрать подходящий тур, консультирует клиентов и организует путешествия по Алматы и окрестностям.</p>
+          <button type="button" class="team-member__more" data-help="Обращайтесь, если нужно выбрать тур или получить консультацию.">Подробнее</button>
+        </div>
+      </article>
+
+      <article class="team-member">
+        <img src="img/arman.jpg" alt="Арман">
+        <div class="team-member__info">
+          <h3>Арман</h3>
+          <p class="team-member__role">Горный гид</p>
+          <p class="team-member__text">Сопровождает туристов на горных маршрутах, знакомит с природными достопримечательностями и следит за безопасностью группы.</p>
+          <button type="button" class="team-member__more" data-help="Обращайтесь по вопросам горных маршрутов и безопасности в горах.">Подробнее</button>
+        </div>
+      </article>
+
+      <article class="team-member">
+        <img src="img/nurzat.jpg" alt="Нурзат">
+        <div class="team-member__info">
+          <h3>Нурзат</h3>
+          <p class="team-member__role">Фотограф и контент-менеджер</p>
+          <p class="team-member__text">Создаёт фотографии и видео из путешествий, показывает красивые места и сохраняет лучшие моменты поездок.</p>
+          <button type="button" class="team-member__more" data-help="Обращайтесь по вопросам фото и видео из поездок.">Подробнее</button>
+        </div>
+      </article>
+
+      <article class="team-member">
+        <img src="img/dauren.jpg" alt="Даурен">
+        <div class="team-member__info">
+          <h3>Даурен</h3>
+          <p class="team-member__role">Координатор маршрутов</p>
+          <p class="team-member__text">Планирует расписание экскурсий, координирует поездки и помогает организовать комфортный трансфер.</p>
+          <button type="button" class="team-member__more" data-help="Обращайтесь по вопросам расписания и трансфера.">Подробнее</button>
+        </div>
+      </article>
+
+      <article class="team-member">
+        <img src="img/ilyas.jpg" alt="Илияс">
+        <div class="team-member__info">
+          <h3>Илияс</h3>
+          <p class="team-member__role">Экскурсовод</p>
+          <p class="team-member__text">Рассказывает об истории, культуре и достопримечательностях Алматы, знакомя гостей с городом.</p>
+          <button type="button" class="team-member__more" data-help="Обращайтесь по вопросам экскурсий по городу и истории Алматы.">Подробнее</button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+    <div class="modal hidden" id="member-modal">
+      <div class="modal__window" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+        <button type="button" class="modal__close" aria-label="Закрыть">×</button>
+        <img class="modal__photo" id="modal-photo" src="img/korkem.jpg" alt="">
+        <h2 id="modal-name"></h2>
+        <p class="team-member__role" id="modal-role"></p>
+        <p id="modal-text"></p>
+        <p id="modal-help"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h2>AlmatyTours</h2>
+          <p>Авторские туры по Алматы и окрестностям: горы, озёра, каньоны и город.</p>
+        </div>
+        <div class="footer__col">
+          <h2>Страницы</h2>
+          <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="tours.html">Туры</a></li>
+              <li><a href="about.html">О нас</a></li>
+              <li><a href="how.html">Как мы работаем</a></li>
+              <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h2>Контакты</h2>
+          <address>
+            <p>г. Алматы, пр. Достык, 100<br>
+            <a href="tel:+77270000000">+7 (727) 000-00-00</a><br>
+            <a href="mailto:info@almatytours.kz">info@almatytours.kz</a></p>
+          </address>
+        </div>
+        <div class="footer__col">
+          <h2>Мы в соцсетях</h2>
+          <ul>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://t.me" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p><small>&copy; 2026 AlmatyTours. Все права защищены.</small></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

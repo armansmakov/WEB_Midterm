@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — AlmatyTours</title>
+  <meta name="description" content="Свяжитесь с AlmatyTours и прочитайте отзывы.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/contacts.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html">Almaty<span>Tours</span></a>
+      <button type="button" class="theme-toggle" aria-label="Переключить тему">🌙</button>
+      <button type="button" class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="tours.html">Туры</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="how.html">Как мы работаем</a></li>
+          <li><a href="contacts.html" aria-current="page">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Секция 9: Написать нам (форма flex:2 + адрес flex:1) -->
+    <section class="section">
+      <div class="container">
+        <h1 class="section__title">Контакты</h1>
+        <div class="contact-layout">
+          <form class="contact-form" id="contact-form" action="#" method="post" novalidate>
+            <h2>Написать нам</h2>
+            <div class="form-field">
+              <label for="name">Имя</label>
+              <input id="name" name="name" type="text" required>
+              <span class="error" id="name-error" role="alert"></span>
+            </div>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required>
+              <span class="error" id="email-error" role="alert"></span>
+            </div>
+            <div class="form-field">
+              <label for="date">Дата поездки</label>
+              <input id="date" name="date" type="date" required>
+              <span class="error" id="date-error" role="alert"></span>
+            </div>
+            <div class="form-field">
+              <label for="tour">Тур</label>
+              <select id="tour" name="tour">
+                <option>Медео — Шымбулак</option>
+                <option>Большое Алматинское озеро</option>
+                <option>Чарынский каньон</option>
+                <option>Кольсай и Каинды</option>
+                <option>Алтын-Эмель</option>
+                <option>Обзорная по городу</option>
+                <option>Тамгалы-Тас и Иссык</option>
+                <option>Кок-Жайляу</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="msg">Сообщение</label>
+              <textarea id="msg" name="msg" rows="4" maxlength="300"></textarea>
+              <span class="char-counter" id="char-counter">0 / 300</span>
+            </div>
+            <button class="btn" type="submit">Отправить</button>
+            <p class="form-success hidden" id="form-success" role="status">Спасибо! Ваша заявка принята.</p>
+          </form>
+
+          <aside class="contact-info">
+            <h2>Наш офис</h2>
+            <address>
+              <p>г. Алматы,<br>пр. Достык, 100</p>
+              <p><a href="tel:+77270000000">+7 (727) 000-00-00</a></p>
+              <p><a href="mailto:info@almatytours.kz">info@almatytours.kz</a></p>
+              <p>Ежедневно 9:00–20:00</p>
+            </address>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 10: Отзывы (горизонтальная лента) -->
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Отзывы</h2>
+        <div class="reviews">
+          <article class="review">
+            <p class="review__text">Отличная организация, гид знает всё о Чарыне. Поедем ещё!</p>
+            <p class="review__author">Алия, Астана</p>
+          </article>
+          <article class="review">
+            <p class="review__text">На озере было потрясающе. Маленькая группа — это огромный плюс.</p>
+            <p class="review__author">Сергей, Москва</p>
+          </article>
+          <article class="review">
+            <p class="review__text">Ездили с детьми на Медео, всё прошло спокойно и весело.</p>
+            <p class="review__author">Марина, Алматы</p>
+          </article>
+          <article class="review">
+            <p class="review__text">Кольсай — лучшее, что я видел в Казахстане. Спасибо команде!</p>
+            <p class="review__author">Thomas, Berlin</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h2>AlmatyTours</h2>
+          <p>Авторские туры по Алматы и окрестностям: горы, озёра, каньоны и город.</p>
+        </div>
+        <div class="footer__col">
+          <h2>Страницы</h2>
+          <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="tours.html">Туры</a></li>
+              <li><a href="about.html">О нас</a></li>
+              <li><a href="how.html">Как мы работаем</a></li>
+              <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h2>Контакты</h2>
+          <address>
+            <p>г. Алматы, пр. Достык, 100<br>
+            <a href="tel:+77270000000">+7 (727) 000-00-00</a><br>
+            <a href="mailto:info@almatytours.kz">info@almatytours.kz</a></p>
+          </address>
+        </div>
+        <div class="footer__col">
+          <h2>Мы в соцсетях</h2>
+          <ul>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://t.me" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p><small>&copy; 2026 AlmatyTours. Все права защищены.</small></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

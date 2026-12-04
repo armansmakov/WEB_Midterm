@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Туры — AlmatyTours</title>
+  <meta name="description" content="Подбор тура по Алматы, даты и цены.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/tours.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html">Almaty<span>Tours</span></a>
+      <button type="button" class="theme-toggle" aria-label="Переключить тему">🌙</button>
+      <button type="button" class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="tours.html" aria-current="page">Туры</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="how.html">Как мы работаем</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Секция 3: Подбор тура (узкий сайдбар со ссылками + широкий список по группам) -->
+    <section class="section">
+      <div class="container">
+        <h1 class="section__title">Подбор тура</h1>
+        <div class="tours-layout">
+          <aside class="sidebar">
+            <h2>Выберите формат</h2>
+            <div class="filters">
+              <button type="button" class="filter-btn active" data-category="all">Все туры</button>
+              <button type="button" class="filter-btn" data-category="day">Однодневные</button>
+              <button type="button" class="filter-btn" data-category="overnight">С ночёвкой</button>
+            </div>
+            <p><a href="#prices">Даты и цены</a></p>
+            <p>Не определились? Расскажем, что посмотреть за ваше время.</p>
+            <a class="btn" href="contacts.html">Написать нам</a>
+          </aside>
+
+          <div class="tour-list">
+            <div class="tour-controls">
+              <div class="form-field">
+                <label for="tour-search">Поиск по названию</label>
+                <input id="tour-search" type="search" placeholder="Например, озеро">
+              </div>
+              <div class="form-field">
+                <label for="tour-sort">Сортировка</label>
+                <select id="tour-sort">
+                  <option value="default">По умолчанию</option>
+                  <option value="price-up">Сначала дешёвые</option>
+                  <option value="price-down">Сначала дорогие</option>
+                  <option value="name-up">Название: А → Я</option>
+                  <option value="name-down">Название: Я → А</option>
+                </select>
+              </div>
+            </div>
+            <p id="tour-empty" class="tour-empty hidden" role="status">Ничего не найдено. Попробуйте другой запрос.</p>
+            <div id="tour-cards" class="tour-group"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 4: Даты и цены (таблица) -->
+    <section class="section section--alt" id="prices">
+      <div class="container">
+        <h2 class="section__title">Даты и цены</h2>
+        <div class="table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th scope="col">Тур</th>
+                <th scope="col">Ближайшая дата</th>
+                <th scope="col">Длительность</th>
+                <th scope="col">Цена</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Медео — Шымбулак</td><td>каждую субботу</td><td>1 день</td><td>15 000 ₸</td></tr>
+              <tr><td>Большое Алматинское озеро</td><td>каждое воскресенье</td><td>1 день</td><td>18 000 ₸</td></tr>
+              <tr><td>Чарынский каньон</td><td>по средам и субботам</td><td>1 день</td><td>25 000 ₸</td></tr>
+              <tr><td>Кольсай и Каинды</td><td>1 и 15 числа</td><td>2 дня</td><td>55 000 ₸</td></tr>
+              <tr><td>Алтын-Эмель</td><td>8 и 22 числа</td><td>2 дня</td><td>60 000 ₸</td></tr>
+              <tr><td>Обзорная по городу</td><td>ежедневно</td><td>1 день</td><td>10 000 ₸</td></tr>
+              <tr><td>Тамгалы-Тас и Иссык</td><td>по пятницам</td><td>1 день</td><td>22 000 ₸</td></tr>
+              <tr><td>Кок-Жайляу</td><td>каждое воскресенье</td><td>1 день</td><td>12 000 ₸</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h2>AlmatyTours</h2>
+          <p>Авторские туры по Алматы и окрестностям: горы, озёра, каньоны и город.</p>
+        </div>
+        <div class="footer__col">
+          <h2>Страницы</h2>
+          <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="tours.html">Туры</a></li>
+              <li><a href="about.html">О нас</a></li>
+              <li><a href="how.html">Как мы работаем</a></li>
+              <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h2>Контакты</h2>
+          <address>
+            <p>г. Алматы, пр. Достык, 100<br>
+            <a href="tel:+77270000000">+7 (727) 000-00-00</a><br>
+            <a href="mailto:info@almatytours.kz">info@almatytours.kz</a></p>
+          </address>
+        </div>
+        <div class="footer__col">
+          <h2>Мы в соцсетях</h2>
+          <ul>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://t.me" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p><small>&copy; 2026 AlmatyTours. Все права защищены.</small></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

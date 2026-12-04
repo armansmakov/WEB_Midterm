@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как мы работаем — AlmatyTours</title>
+  <meta name="description" content="Этапы работы и частые вопросы.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/how.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html">Almaty<span>Tours</span></a>
+      <button type="button" class="theme-toggle" aria-label="Переключить тему">🌙</button>
+      <button type="button" class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="tours.html">Туры</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="how.html" aria-current="page">Как мы работаем</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Секция 7: Этапы (4 → 2 → 1) -->
+    <section class="section section--dark">
+      <div class="container">
+        <h1 class="section__title">Как мы работаем</h1>
+        <ol class="steps">
+          <li>
+            <h2 class="step__title">Заявка</h2>
+            <p>Выберите тур и оставьте заявку на сайте или по телефону.</p>
+          </li>
+          <li>
+            <h2 class="step__title">Подтверждение</h2>
+            <p>Менеджер свяжется с вами, уточнит детали и подтвердит дату.</p>
+          </li>
+          <li>
+            <h2 class="step__title">Оплата</h2>
+            <p>Вносите предоплату, остаток оплачивается в день тура.</p>
+          </li>
+          <li>
+            <h2 class="step__title">Поездка</h2>
+            <p>Встречаемся в назначенном месте и отправляемся в путь.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Калькулятор стоимости -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title section__title--center">Рассчитайте стоимость</h2>
+        <form class="calc" id="calc-form">
+          <div class="form-field">
+            <label for="calc-tour">Тур</label>
+            <select id="calc-tour">
+              <option value="15000">Медео — Шымбулак — 15 000 ₸</option>
+              <option value="18000">Большое Алматинское озеро — 18 000 ₸</option>
+              <option value="25000">Чарынский каньон — 25 000 ₸</option>
+              <option value="55000">Кольсай и Каинды — 55 000 ₸</option>
+              <option value="60000">Алтын-Эмель — 60 000 ₸</option>
+              <option value="10000">Обзорная по городу — 10 000 ₸</option>
+              <option value="22000">Тамгалы-Тас и Иссык — 22 000 ₸</option>
+              <option value="12000">Кок-Жайляу — 12 000 ₸</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="calc-people">Количество человек (1–10)</label>
+            <input id="calc-people" type="number" min="1" max="10" value="1">
+          </div>
+          <label class="calc__option"><input id="calc-lunch" type="checkbox"> Обед (+4 000 ₸ за человека)</label>
+          <label class="calc__option"><input id="calc-transfer" type="checkbox"> Индивидуальный трансфер (+10 000 ₸ за группу)</label>
+          <output class="calc__total" id="calc-total"></output>
+        </form>
+      </div>
+    </section>
+
+    <!-- Секция 8: FAQ (узкая центрированная колонка, аккордеон на JS) -->
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="section__title section__title--center">Частые вопросы</h2>
+        <div class="faq">
+          <div class="faq__item">
+            <h3><button type="button" class="faq__question" aria-expanded="false">Можно ли ехать с детьми?</button></h3>
+            <p class="faq__answer">Да, большинство наших маршрутов подходят для детей от 5 лет. Для сложных туров возрастные ограничения указаны в описании.</p>
+          </div>
+          <div class="faq__item">
+            <h3><button type="button" class="faq__question" aria-expanded="false">Что взять с собой?</button></h3>
+            <p class="faq__answer">Удобную обувь, тёплую куртку (в горах прохладнее, чем в городе), воду и солнцезащитные средства.</p>
+          </div>
+          <div class="faq__item">
+            <h3><button type="button" class="faq__question" aria-expanded="false">Можно ли вернуть предоплату?</button></h3>
+            <p class="faq__answer">При отмене не позднее чем за 3 дня до тура предоплата возвращается полностью.</p>
+          </div>
+          <div class="faq__item">
+            <h3><button type="button" class="faq__question" aria-expanded="false">Что делать при плохой погоде?</button></h3>
+            <p class="faq__answer">Мы предложим перенести тур на другую дату или заменить маршрут на безопасный.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h2>AlmatyTours</h2>
+          <p>Авторские туры по Алматы и окрестностям: горы, озёра, каньоны и город.</p>
+        </div>
+        <div class="footer__col">
+          <h2>Страницы</h2>
+          <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="tours.html">Туры</a></li>
+              <li><a href="about.html">О нас</a></li>
+              <li><a href="how.html">Как мы работаем</a></li>
+              <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h2>Контакты</h2>
+          <address>
+            <p>г. Алматы, пр. Достык, 100<br>
+            <a href="tel:+77270000000">+7 (727) 000-00-00</a><br>
+            <a href="mailto:info@almatytours.kz">info@almatytours.kz</a></p>
+          </address>
+        </div>
+        <div class="footer__col">
+          <h2>Мы в соцсетях</h2>
+          <ul>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://t.me" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p><small>&copy; 2026 AlmatyTours. Все права защищены.</small></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
